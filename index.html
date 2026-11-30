@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <meta name="theme-color" content="#263e37" />
+        <title>富士山草甸 · 风景试玩</title>
+    </head>
+    <body>
+        <main class="stage" aria-label="富士山草甸试玩">
+            <canvas id="view" aria-label="可漫步和飞行的富士山草甸" tabindex="0"></canvas>
+            <header class="scene-header">
+                <div class="scene-title">
+                    <p>湖岸与雪线步道</p>
+                    <h1>富士山草甸</h1>
+                </div>
+                <div class="scene-controls">
+                    <div class="times" role="group" aria-label="切换时段">
+                        <button type="button" data-time="noon" aria-pressed="true"><i></i><span>正午</span><small>12:30</small></button>
+                        <button type="button" data-time="afternoon" aria-pressed="false"><i></i><span>午后</span><small>15:30</small></button>
+                        <button type="button" data-time="golden" aria-pressed="false"><i></i><span>黄金</span><small>19:00</small></button>
+                        <button type="button" data-time="sunset" aria-pressed="false"><i></i><span>日落</span><small>20:15</small></button>
+                    </div>
+                    <div class="travelers" role="group" aria-label="切换人物造型">
+                        <button type="button" data-traveler="gingham" aria-pressed="true">红格衫</button>
+                        <button type="button" data-traveler="cardigan" aria-pressed="false">白开衫</button>
+                        <button type="button" id="inspect-traveler" aria-pressed="false">查看细节</button>
+                    </div>
+                    <p id="inspection-hint" class="inspection-hint" hidden>拖动旋转 · 滚轮或 ＋／－ 缩放</p>
+                </div>
+            </header>
+            <div class="touch-controls" role="group" aria-label="漫步方向">
+                <button type="button" data-key="KeyW" aria-label="向前">↑</button>
+                <button type="button" data-key="KeyA" aria-label="向左">←</button>
+                <button type="button" data-key="KeyS" aria-label="后退">↓</button>
+                <button type="button" data-key="KeyD" aria-label="向右">→</button>
+                <button type="button" data-key="Space" data-flight hidden aria-label="上升">升</button>
+                <button type="button" data-key="KeyQ" data-flight hidden aria-label="下降">降</button>
+            </div>
+            <footer class="legend">
+                <p class="keyboard-hint"><kbd>WASD</kbd> 漫步 <span></span> <kbd>Shift</kbd> 跑步 <span></span> 拖拽转向</p>
+                <p class="keyboard-hint" id="flight-hint" hidden><kbd>WASD</kbd> 飞行 <span></span> <kbd>Shift</kbd> 加速 <span></span> <kbd>空格</kbd> 上升 <kbd>Q</kbd> 下降</p>
+                <p class="touch-hint">方向键漫步 · 滑动转向</p>
+                <button type="button" id="broom" aria-pressed="false" aria-keyshortcuts="F">召唤扫帚</button>
+                <button type="button" id="shore">湖岸起点</button>
+                <button type="button" id="return">回到土路</button>
+            </footer>
+            <p id="status" class="status" role="status">正在铺开山色…</p>
+        </main>
+        <script type="module" src="/src/main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,328 @@
+:root {
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #fff9e6;
+    background: #354a3e;
+    font-synthesis: none;
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+canvas:focus-visible {
+    outline: 2px solid #fff2be;
+    outline-offset: -3px;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    min-height: 280px;
+    isolation: isolate;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+}
+
+canvas:active {
+    cursor: grabbing;
+}
+
+.scene-header {
+    position: absolute;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: clamp(18px, 4vw, 54px);
+    padding-top: max(25px, env(safe-area-inset-top));
+    pointer-events: none;
+    background: linear-gradient(180deg, #233a4880 0%, #233a4820 68%, transparent);
+}
+
+.scene-title {
+    padding-top: 5px;
+    text-shadow: 0 2px 18px #203746be;
+}
+
+.scene-title p {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .19em;
+}
+
+.scene-title h1 {
+    font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+    font-size: clamp(25px, 3vw, 46px);
+    font-weight: 650;
+    margin: 3px 0 0;
+    letter-spacing: .11em;
+    line-height: 1.2;
+}
+
+.times,
+.travelers,
+.legend {
+    display: flex;
+    align-items: center;
+    pointer-events: auto;
+    border: 1px solid #fff4da4f;
+    background: #20372dd9;
+    box-shadow: 0 5px 26px #26372928;
+    border-radius: 5px;
+}
+
+.scene-controls {
+    display: grid;
+    justify-items: end;
+    gap: 7px;
+}
+
+.travelers {
+    padding: 3px;
+    gap: 3px;
+}
+
+.travelers button {
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 5px 9px;
+    background: transparent;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.inspection-hint {
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 3px;
+    background: #20372dd9;
+    font-size: 12px;
+}
+
+.travelers button:disabled,
+.legend button:disabled {
+    opacity: .55;
+}
+
+.times {
+    gap: 3px;
+    padding: 4px;
+}
+
+.times button {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 7px;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    background: transparent;
+    padding: 8px 10px 6px;
+    white-space: nowrap;
+}
+
+.times button[aria-pressed="true"],
+.travelers button[aria-pressed="true"] {
+    border-color: #e9da9c8c;
+    background: #f3dfa721;
+}
+
+.times button:hover,
+.travelers button:hover,
+.legend button:hover {
+    background: #f3dfa734;
+}
+
+.times i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #bddff6;
+}
+
+.times button:nth-child(2) i {
+    background: #e3d4a7;
+}
+
+.times button:nth-child(3) i {
+    background: #efc773;
+}
+
+.times button:nth-child(4) i {
+    background: #ef9c84;
+}
+
+.times span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.times small {
+    grid-column: 2;
+    color: #fff2ceed;
+    font-size: 9px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .08em;
+}
+
+.legend {
+    position: absolute;
+    bottom: max(25px, env(safe-area-inset-bottom));
+    left: clamp(16px, 4vw, 54px);
+    gap: 15px;
+    padding: 6px 5px 6px 12px;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.legend p {
+    margin: 0;
+}
+
+.legend kbd {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.legend p span {
+    display: inline-block;
+    margin: 0 4px 2px;
+    width: 3px;
+    height: 3px;
+    background: #dfd7a9;
+    border-radius: 50%;
+}
+
+.legend button {
+    border: 1px solid #f0dfb654;
+    border-radius: 2px;
+    padding: 6px 9px;
+    background: #f3dfa717;
+}
+
+.legend #broom {
+    border-color: #ddbd7b9c;
+    color: #ffe7ae;
+}
+
+[data-flight="true"] .legend .keyboard-hint:first-child,
+.legend [hidden],
+.touch-controls [hidden] {
+    display: none;
+}
+
+.status {
+    position: absolute;
+    inset: auto auto 50% 50%;
+    transform: translate(-50%, 50%);
+    margin: 0;
+    text-align: center;
+    background: #20372de6;
+    padding: 12px 20px;
+    border-radius: 4px;
+    max-width: min(400px, 90vw);
+}
+
+.touch-controls,
+.touch-hint {
+    display: none;
+}
+
+@media (max-width: 580px) {
+    .scene-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .scene-title p {
+        font-size: 9px;
+    }
+
+    .scene-controls {
+        justify-items: start;
+    }
+
+    .times button {
+        padding: 5px 8px;
+    }
+
+    .times span {
+        font-size: 11px;
+    }
+
+    .legend {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: calc(100% - 24px);
+        flex-wrap: wrap;
+        gap: 5px 9px;
+        justify-content: center;
+    }
+}
+
+@media (pointer: coarse) {
+    .touch-controls {
+        position: absolute;
+        bottom: 67px;
+        left: 15px;
+        display: grid;
+        grid-template-columns: repeat(3, 39px);
+        gap: 3px;
+        touch-action: none;
+    }
+
+    .touch-controls button {
+        height: 39px;
+        border: 1px solid #f8e7c45a;
+        border-radius: 4px;
+        background: #21392dbb;
+        touch-action: none;
+    }
+
+    .touch-controls button:first-child {
+        grid-column: 2;
+    }
+
+    .touch-controls button:nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .touch-hint {
+        display: block;
+    }
+
+    .keyboard-hint {
+        display: none;
+    }
+
+    [data-flight="true"] .touch-hint {
+        display: none;
+    }
+}
